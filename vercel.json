@@ -1,5 +1,5 @@
 {
   "rewrites": [
-    { "source": "/.netlify/functions/:match*", "destination": "/api/:match*" }
+    { "source": "/.netlify/functions/(.*)", "destination": "/api/$1" }
   ]
 }
