@@ -1,10 +1,11 @@
-export default async function handler(req, res) {
+module.exports = async (req, res) => {
   const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
   const apiKey = process.env.CLOUDINARY_API_KEY;
   const apiSecret = process.env.CLOUDINARY_API_SECRET;
   const folder = req.query.folder || '';
   const auth = Buffer.from(`${apiKey}:${apiSecret}`).toString('base64');
   const expression = folder ? `folder="${folder}"` : 'resource_type:image';
+
   try {
     const response = await fetch(`https://cloudinary.com{cloudName}/resources/search`, {
       method: 'POST',
@@ -16,4 +17,4 @@ export default async function handler(req, res) {
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
-}
+};
